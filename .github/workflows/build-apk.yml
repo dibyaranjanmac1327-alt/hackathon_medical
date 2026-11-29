@@ -1,0 +1,36 @@
+name: Build Odisha Emergency Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Buildozer system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake build-essential
+          pip install --upgrade pip buildozer cython==0.29.36
+
+      - name: Initialize offline Odisha SQLite DB
+        run: python3 -c "from odisha_emergency.db import init_db; init_db()"
+
+      - name: Build Debug APK
+        run: yes | buildozer -v android debug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: odisha-emergency-finder-apk
+          path: bin/*.apk

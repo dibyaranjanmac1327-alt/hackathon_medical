@@ -1,0 +1,10 @@
+{
+  "name": "Odisha Emergency Hospital Finder",
+  "short_name": "Odisha ER",
+  "description": "Offline acute emergency hospital finder for accidents, asthma, cardiac, snakebite, and trauma in Odisha.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b111a",
+  "theme_color": "#d92d20",
+  "orientation": "portrait"
+}

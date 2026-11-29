@@ -1,0 +1,316 @@
+:root {
+  --bg: #0b111a;
+  --card: #131c2a;
+  --card-border: #233247;
+  --text: #f3f6fb;
+  --muted: #9eb0c7;
+  --red: #e12d2d;
+  --red-dark: #991b1b;
+  --amber: #f59e0b;
+  --green: #16a34a;
+  --blue: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  padding-bottom: 32px;
+}
+
+.app-shell {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.sos-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.sos-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.offline-pill {
+  background: rgba(0, 0, 0, 0.28);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.sos-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sos-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #ffffff;
+  color: #991b1b;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  min-height: 48px;
+}
+
+.sos-btn small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 19px;
+  margin: 0 0 4px 0;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 10px 0;
+  color: #e2e8f0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 10px 0;
+}
+
+.loc-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  color: #ffffff;
+  background: var(--blue);
+}
+
+.btn-secondary {
+  background: #27374d;
+}
+
+.input,
+.select {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 10px;
+  border: 1px solid #334763;
+  background: #0d1520;
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+.status-line {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #93c5fd;
+}
+
+.emergency-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.er-chip {
+  text-align: left;
+  min-height: 54px;
+  border-radius: 12px;
+  border: 1px solid #334763;
+  background: #0f1724;
+  color: var(--text);
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.er-chip.active {
+  border-color: #ef4444;
+  background: rgba(225, 45, 45, 0.22);
+}
+
+.er-chip span {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.first-aid-box {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.first-aid-box h3 {
+  margin: 0 0 6px 0;
+  font-size: 14px;
+  color: #fcd34d;
+}
+
+.first-aid-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.warning-box {
+  background: rgba(225, 45, 45, 0.15);
+  border: 1px solid rgba(225, 45, 45, 0.55);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.hospital-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.hospital-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hospital-name {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.distance-badge {
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.match-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.match-exact {
+  background: rgba(22, 163, 74, 0.22);
+  color: #86efac;
+  border: 1px solid rgba(22, 163, 74, 0.45);
+}
+
+.match-fallback {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.hospital-meta {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cap-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.cap-tag {
+  font-size: 11px;
+  background: #1e293b;
+  color: #cbd5e1;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.action-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  min-height: 46px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #ffffff;
+  background: var(--green);
+}
+
+.action-link.map {
+  background: #334155;
+}
+
+.disclaimer {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 16px;
+}

@@ -1,0 +1,4 @@
+# Core & Mobile PWA server (mobile_web.py) require ONLY Python 3.10+ standard library.
+# Optional packages below are only needed for the native Android Kivy UI:
+# kivy>=2.3.0
+# plyer>=2.1.0

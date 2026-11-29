@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#d92d20" />
+  <title>Odisha Emergency Hospital Finder</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="sos-bar" aria-label="Odisha Emergency Helplines">
+      <div class="sos-title">
+        <span>Odisha Immediate Emergency</span>
+        <span id="offlineStatus" class="offline-pill">Checking cache...</span>
+      </div>
+      <div class="sos-buttons">
+        <a class="sos-btn" href="tel:108">108<small>Ambulance</small></a>
+        <a class="sos-btn" href="tel:112">112<small>Police / ER</small></a>
+        <a class="sos-btn" href="tel:104">104<small>Health Help</small></a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h1>Nearest Acute Care Hospital (Odisha)</h1>
+      <p class="subtitle">For accidents, asthma attacks, chest pain, snakebite, burns, and sudden trauma — works offline.</p>
+
+      <div class="loc-row">
+        <button id="gpsBtn" class="btn" type="button" style="flex: 1;">Use Phone GPS</button>
+      </div>
+
+      <label for="townSelect" class="subtitle" style="display:block; margin-bottom:6px;">Or pick an Odisha city / town offline:</label>
+      <select id="townSelect" class="select"></select>
+      <div id="locStatus" class="status-line">Waiting for GPS or Odisha town selection...</div>
+    </section>
+
+    <section class="panel">
+      <h2>1. What happened right now?</h2>
+      <div id="emergencyGrid" class="emergency-grid"></div>
+      <div style="margin-top: 10px; display: flex; gap: 8px;">
+        <input id="symptomInput" class="input" type="text" placeholder="Or type emergency: e.g. asthma, snakebite, bleeding" />
+        <button id="searchBtn" class="btn btn-secondary" type="button">Find</button>
+      </div>
+    </section>
+
+    <section id="triageBanner"></section>
+    <section id="resultsContainer" aria-live="polite"></section>
+
+    <p class="disclaimer">
+      Offline starter dataset covers major Odisha medical colleges and DHH hospitals.
+      Does not show live ER beds or traffic. Always dial <strong>108</strong> or <strong>112</strong> in life-threatening emergencies.
+    </p>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
